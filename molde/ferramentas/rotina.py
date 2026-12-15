@@ -27,7 +27,7 @@ def main():
             if r.returncode != 0:
                 falhas += 1
                 subprocess.run([sys.executable, "ferramentas/sinais.py", "AMARELO", nome,
-                                f"passo falhou na rotina de {datetime.date.today()}", "--projeto", "JARVIS", "--operario"],
+                                f"passo falhou na rotina de {datetime.date.today()}", "--projeto", "SI Brain", "--operario"],
                                cwd=RAIZ, capture_output=True)
     print("Fim da rotina." if not falhas else f"Fim da rotina com {falhas} falha(s): veja dados-operacao/rotina.log")
     return 0

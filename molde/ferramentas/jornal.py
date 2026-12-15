@@ -42,7 +42,7 @@ def main():
         arq.write_text(
             f"---\ntipo: jornal\nstatus: ativo\ncriado: {dia}\ntags: [jornal]\n---\n# Jornal de {dia}\n\n"
             "## O que deu errado ontem\n(até 5 alertas AMARELO/VERMELHO dos sinais de ontem, uma linha cada)\n\n"
-            f"## Estudos de hoje\n{itens}\n## Lição do JARVIS\n(uma lição; se o mesmo erro apareceu em 2 projetos, uma PROPOSTA de regra para o dono aprovar)\n",
+            f"## Estudos de hoje\n{itens}\n## Lição do SI Brain\n(uma lição; se o mesmo erro apareceu em 2 projetos, uma PROPOSTA de regra para o dono aprovar)\n",
             encoding="utf-8")
         print("Criado", arq.name)
         return 0

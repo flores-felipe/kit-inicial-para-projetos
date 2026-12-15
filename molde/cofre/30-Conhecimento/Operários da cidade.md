@@ -30,4 +30,4 @@ O **Capataz** é `ferramentas/rotina.py`: chama os operários em ordem, anota fa
 | Coletor | busca dados e guarda em número | `consumo.py registrar` |
 | Escrivão | cria as notas do dia | `jornal.py criar` |
 
-Ver [[JARVIS]], [[Jornal matinal dos agentes]].
+Ver [[SI Brain]], [[Jornal matinal dos agentes]].

@@ -10,4 +10,4 @@ tags: [projeto]
 # Projeto Exemplo
 Projeto de demonstração: aparece como um prédio na cidade. Troque o nome e o conteúdo pelo seu primeiro projeto de verdade (veja o passo 04).
 
-Relacionados: [[JARVIS]], [[Como convocar os agentes]]
+Relacionados: [[SI Brain]], [[Como convocar os agentes]]

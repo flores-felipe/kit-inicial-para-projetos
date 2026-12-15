@@ -6,7 +6,7 @@ Resposta curta à pergunta "um amigo iniciante manda o Claude seguir e chega em 
 ## O que um iniciante consegue reproduzir sozinho (testado)
 - O **cofre** de notas e as regras de organização, com um verificador automático.
 - Os **11 agentes** como subagentes do Claude Code, com fichas e cadernos.
-- Os **sinais** (VERDE/AMARELO/VERMELHO) e o JARVIS como convenção + scripts.
+- Os **sinais** (VERDE/AMARELO/VERMELHO) e o SI Brain como convenção + scripts.
 - A **varredura de segredos e dados pessoais** antes de subir qualquer coisa.
 - A **cidade 3D simples** (formas geométricas, Three.js) lendo o cofre ao vivo, no Docker.
 - O **ciclo de provas** (Professor, Banca, Auditor, rubrica), o **jornal** e a **rotina diária**, na versão básica.
@@ -22,7 +22,7 @@ Resposta curta à pergunta "um amigo iniciante manda o Claude seguir e chega em 
 ## O que NÃO vai sair igual ao original
 - **Visual:** o original é bem mais elaborado (cenário em ilhas, água, vegetação, prédios desenhados à mão, ciclo do dia, barcos e carros com modelos prontos). O molde é geométrico de propósito: funciona em qualquer máquina e não depende de arquivos de terceiros.
 - **Quantidade e qualidade dos agentes:** o original tem dezenas de agentes, cada um com caderno cheio de correções acumuladas. O molde dá 11 com cadernos vazios. **A qualidade vem das correções que você fizer**, não do kit.
-- **JARVIS:** aqui é convenção, sinais e scripts. Ele "cobra" porque o Claude lê os sinais e avisa; nenhum script faz essa cobrança sozinho (só `rotina.py` roda sozinho). Painel de perguntas ao cofre, vigias agendados por projeto e quadros de agentes na própria cidade são evoluções que você pode pedir depois.
+- **SI Brain:** aqui é convenção, sinais e scripts. Ele "cobra" porque o Claude lê os sinais e avisa; nenhum script faz essa cobrança sozinho (só `rotina.py` roda sozinho). Painel de perguntas ao cofre, vigias agendados por projeto e quadros de agentes na própria cidade são evoluções que você pode pedir depois.
 - **Integrações:** conectores (planilhas, Drive), tarefas agendadas do Claude e coleta de dados de projetos específicos não fazem parte do kit.
 - **Os resultados do Claude variam** de uma conversa para outra: o mesmo prompt pode produzir arquivos um pouco diferentes. O molde existe justamente para reduzir essa variação.
 

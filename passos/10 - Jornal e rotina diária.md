@@ -20,7 +20,7 @@ Atenção: Professor e Jurista podem ler a internet; página maliciosa pode tent
 ## Como saber que deu certo
 - `rotina.py` imprime `[OK]` nos 4 passos; `dados-operacao/rotina.log` existe (e **não** vai para o git).
 - O jornal do dia existe e a lista de quem estuda faz sentido.
-- Os avisos da rotina vão para o sinal do dia do **JARVIS** (`AAAA-MM-DD - JARVIS.md`); depois de consertar o problema, escreva uma linha VERDE dizendo que foi resolvido.
+- Os avisos da rotina vão para o sinal do dia do **SI Brain** (`AAAA-MM-DD - SI Brain.md`); depois de consertar o problema, escreva uma linha VERDE dizendo que foi resolvido.
 - Quebre algo de propósito (um link `[[inexistente]]` numa nota), rode a rotina: aparece `FALHOU` e uma linha AMARELO no sinal. Depois conserte.
 
 ## Quando passar de 15 dias

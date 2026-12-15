@@ -1,4 +1,4 @@
-// A cidade: cada projeto é um prédio num anel; o JARVIS é a pirâmide no centro;
+// A cidade: cada projeto é um prédio num anel; o SI Brain é a pirâmide no centro;
 // cada agente é um morador (esfera) perto do centro. Só usa formas simples (sem modelos de terceiros).
 import * as THREE from "three";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
@@ -32,12 +32,12 @@ lago.rotation.x = -Math.PI / 2;
 lago.position.y = 0.05;
 cena.add(lago);
 
-// JARVIS: pirâmide de vidro no meio do lago
-const jarvis = new THREE.Mesh(new THREE.ConeGeometry(5, 9, 4), new THREE.MeshStandardMaterial({ color: 0x7fd4ff, transparent: true, opacity: 0.75 }));
-jarvis.position.y = 4.5;
-jarvis.rotation.y = Math.PI / 4;
-jarvis.userData = { titulo: "JARVIS", texto: "O hub da cidade: lê os sinais de todos os projetos e supervisiona os agentes." };
-cena.add(jarvis);
+// SI Brain: pirâmide de vidro no meio do lago
+const hub = new THREE.Mesh(new THREE.ConeGeometry(5, 9, 4), new THREE.MeshStandardMaterial({ color: 0x7fd4ff, transparent: true, opacity: 0.75 }));
+hub.position.y = 4.5;
+hub.rotation.y = Math.PI / 4;
+hub.userData = { titulo: "SI Brain", texto: "O hub da cidade: lê os sinais de todos os projetos e supervisiona os agentes." };
+cena.add(hub);
 
 function etiqueta(texto) {
   const c = document.createElement("canvas");
@@ -53,8 +53,8 @@ function etiqueta(texto) {
 
 const grupo = new THREE.Group();
 cena.add(grupo);
-cena.add(etiquetaJarvis());
-function etiquetaJarvis() { const e = etiqueta("JARVIS"); e.position.set(0, 11, 0); return e; }
+cena.add(etiquetaHub());
+function etiquetaHub() { const e = etiqueta("SI Brain"); e.position.set(0, 11, 0); return e; }
 
 let assinatura = "";
 function montar(estado) {
@@ -100,10 +100,10 @@ setInterval(atualizar, 3000);
 const raio = new THREE.Raycaster();
 render.domElement.addEventListener("click", (ev) => {
   raio.setFromCamera(new THREE.Vector2((ev.clientX / innerWidth) * 2 - 1, -(ev.clientY / innerHeight) * 2 + 1), camera);
-  const alvo = raio.intersectObjects([...grupo.children, jarvis]).find((h) => h.object.userData.titulo);
+  const alvo = raio.intersectObjects([...grupo.children, hub]).find((h) => h.object.userData.titulo);
   const f = document.getElementById("ficha");
   if (alvo) { f.style.display = "block"; f.textContent = ""; const b = document.createElement("b"); b.textContent = alvo.object.userData.titulo; f.append(b, document.createElement("br"), alvo.object.userData.texto); } // textContent: texto do cofre nunca vira HTML
   else f.style.display = "none";
 });
 addEventListener("resize", () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); render.setSize(innerWidth, innerHeight); });
-(function laco() { jarvis.rotation.y += 0.004; controles.update(); render.render(cena, camera); requestAnimationFrame(laco); })();
+(function laco() { hub.rotation.y += 0.004; controles.update(); render.render(cena, camera); requestAnimationFrame(laco); })();

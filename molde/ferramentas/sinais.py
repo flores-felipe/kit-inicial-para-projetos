@@ -25,7 +25,7 @@ def main():
     ap.add_argument("cor", choices=["VERDE", "AMARELO", "VERMELHO"])
     ap.add_argument("agente")
     ap.add_argument("texto")
-    ap.add_argument("--projeto", required=True, help="nome da nota do projeto (ex.: Horta Urbana) ou JARVIS para avisos gerais")
+    ap.add_argument("--projeto", required=True, help="nome da nota do projeto (ex.: Horta Urbana) ou SI Brain para avisos gerais")
     ap.add_argument("--operario", action="store_true", help="usa [Operário: ...] em vez de [Agente: ...]")
     a = ap.parse_args()
     import re

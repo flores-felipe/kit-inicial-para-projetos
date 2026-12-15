@@ -38,4 +38,4 @@ Os agentes **não aparecem sozinhos**: quem trabalha no projeto precisa chamá-l
 - Nada de ranking ou jogo entre pessoas sem o **servidor** guardar e calcular o que vale.
 - Se o dono corrigir um agente, vira entrada no [[Caderno de ofício]] e no [[Registro de consertos]].
 
-Ver: [[JARVIS]], [[Ciclo de evolução dos agentes]].
+Ver: [[SI Brain]], [[Ciclo de evolução dos agentes]].

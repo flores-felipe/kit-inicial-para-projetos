@@ -28,7 +28,7 @@ ferramentas em `ferramentas/` e uma cidade 3D em `cidade/` que só LÊ o cofre.
 | Conferir o processo | `auditor` |
 | Fim de todo pedido | `economista-de-tokens` (registrar consumo) |
 
-## Registro (como o JARVIS enxerga o trabalho)
+## Registro (como o SI Brain enxerga o trabalho)
 Cada convocação vira uma linha no sinal do dia:
 `python ferramentas/sinais.py VERDE "Guardião" "o que conferiu e o resultado" --projeto "Nome do Projeto"`
 (formato gravado: `- **VERDE** [Agente: Guardião] resultado`). VERMELHO bloqueia; AMARELO só segue com o achado corrigido ou anotado.

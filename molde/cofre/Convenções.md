@@ -31,4 +31,4 @@ tags: [guia]
 - Agentes: `especialidade`, `promocao`, `nota_banca`. `formado` exige `promocao: ok do dono em AAAA-MM-DD`.
 - Qualquer nota: `nome_na_cidade` troca o nome da etiqueta na cidade.
 
-Conferir tudo: `python ferramentas/verificar.py`. Ver [[JARVIS]].
+Conferir tudo: `python ferramentas/verificar.py`. Ver [[SI Brain]].

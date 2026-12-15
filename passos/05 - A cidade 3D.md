@@ -8,7 +8,7 @@
 
 ## Como saber que deu certo
 - Pelo terminal: `curl http://127.0.0.1:8080/api/estado` devolve um texto JSON com o nome do seu projeto em `projetos`.
-- Aparece uma pirâmide azul (JARVIS) no lago, bolinhas em volta (agentes) e um prédio por projeto.
+- Aparece uma pirâmide azul (SI Brain) no lago, bolinhas em volta (agentes) e um prédio por projeto.
 - O topo mostra "N projeto(s) · N agente(s) · sinais de hoje".
 - `docker compose ps` mostra o serviço rodando. Para desligar: `docker compose down`.
 
