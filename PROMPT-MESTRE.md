@@ -18,7 +18,7 @@ Regras de como trabalhar comigo:
 8. Não invente: se não souber, diga que não sabe. Se uma etapa não funcionar no meu computador, diga com honestidade em vez de fingir que deu certo.
 9. Abra cada mensagem de trabalho dizendo em que passo estamos (ex.: "Passo 3 de 11") e termine dizendo qual é o próximo.
 
-Comece perguntando qual é o meu sistema (Windows, Mac ou Linux) e se já tenho Claude Code, git, Python, Docker e Obsidian instalados. Depois comece pelo passo 01.
+Se existir um CLAUDE.md no kit, siga a ordem dele. Descubra você mesmo o sistema e o que já está instalado, pergunte só o que não der para descobrir e comece pelo passo 01.
 ```
 
 ## Se a pasta do kit não estiver disponível

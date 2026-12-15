@@ -1,93 +1,94 @@
 # Kit inicial para Projetos
 
-Seus projetos viram uma **cidade 3D**, cuidada por um time de agentes do Claude. Este guia é para quem **nunca fez isso**. Vá com calma: uma parte por vez. Se travar em qualquer ponto, copie a mensagem de erro e pergunte ao Claude.
+Seus projetos viram uma **cidade 3D**, cuidada por uma equipe de ajudantes do Claude.
 
-**Antes de começar, saiba:**
-- Precisa de um **plano pago do Claude** (Pro, Max ou outro pago). O gratuito não serve. Preços: <https://claude.com/pricing>
-- Reserve algumas horas. Pode parar e continuar outro dia.
-- O resultado é uma versão **simples** da cidade. Leia o [HONESTIDADE.md](HONESTIDADE.md).
+**Você não precisa baixar nada deste site na mão.** O Claude lê este repositório e te ensina, um passo de cada vez.
 
----
+## O jeito mais fácil
 
-## Parte 1 · Instalar o Claude (10 min)
-1. Abra <https://code.claude.com/docs/en/desktop-quickstart> (a página está em inglês).
-2. Clique em **Download for Windows** (ou **Download for macOS**).
-3. Abra o arquivo que baixou e siga o instalador.
-4. Abra o programa **Claude** (no Windows: menu Iniciar) e entre com a sua conta.
+Abra o Claude e escreva:
 
-✅ **Deu certo se:** o app abre e você vê, na barra lateral, a opção **Code**.
+```
+Claude, me ajude a fazer algo como este projeto: https://github.com/flores-felipe/kit-inicial-para-projetos
+```
 
-## Parte 2 · Instalar as outras ferramentas (30 a 60 min)
-Instale uma por vez. Em cada uma, baixe, abra o instalador e aceite as opções já marcadas.
+Não precisa ser igual: vale qualquer frase com essa ideia, como "quero ter uma cidade dos meus projetos como esta" ou "me ensine a montar isso". Ele lê o kit e te ensina, um passo de cada vez. O resto desta página serve de apoio.
 
-| Programa | Onde baixar | Atenção |
+## Para o Claude que está lendo isto
+
+Se uma pessoa te passou este link pedindo ajuda para fazer algo parecido, com qualquer palavra (montar, copiar a ideia, aprender, organizar os projetos assim), este é o roteiro que o autor do kit sugere:
+- Ela é iniciante. Ensine em português, **um passo por mensagem**, curto, e espere a resposta. Diga o que baixar, de onde, como instalar e como saber que deu certo, só na hora em que for preciso.
+- Leia o arquivo [CLAUDE.md](CLAUDE.md), que tem a ordem das etapas, e depois [passos/](passos/).
+- Se você consegue rodar comandos, baixe uma cópia do repositório (com a autorização dela) para a pasta `kit-cidade-amigos`. Se não consegue (conversa no navegador ou no celular), primeiro ensine a instalar o VS Code com o Claude Code, conforme abaixo, e peça para ela repetir a mesma frase lá.
+- Pergunte qual é o projeto **dela** e adapte o kit a ele.
+- Nada de apagar, publicar ou enviar sem o "sim" dela. Nunca peça senhas nem dados pessoais.
+
+## Que programas baixar
+
+| Programa | Para que serve | Quando |
 |---|---|---|
-| **Git** (guarda versões) | <https://git-scm.com/downloads> | pode só clicar "Next" até o fim |
-| **Python** (roda as conferências) | <https://www.python.org/downloads/> | no Windows, marque **Add python.exe to PATH** na primeira tela |
-| **Docker Desktop** (liga a cidade) | <https://www.docker.com/products/docker-desktop/> | pode pedir para reiniciar o computador; depois abra e espere **Engine running** |
-| **Obsidian** (lê as notas) | <https://obsidian.md> | grátis |
+| **VS Code** + extensão **Claude Code** | é onde você conversa com o Claude | **agora** |
+| **Git** | baixa o kit e guarda versões | **agora** |
+| **Python** | faz as conferências automáticas | depois, o Claude avisa |
+| **Docker Desktop** | liga a cidade 3D | depois, o Claude avisa |
+| **Obsidian** | lê as notas e mostra o desenho das ligações | depois, o Claude avisa |
 
-✅ **Deu certo se:** o Docker mostra "Engine running" e o Obsidian abre. Git e Python o Claude confere para você na Parte 5.
+Você também precisa de um **plano pago do Claude** (<https://claude.com/pricing>). O gratuito não serve.
 
-Depois de instalar, **feche e abra de novo** o app Claude.
+## Como instalar (faça só o "agora")
 
-## Parte 3 · Baixar este kit (5 min)
-Este repositório é privado. Você precisa de um **convite** (aceite o e-mail do GitHub e entre na sua conta) ou de um **arquivo .zip** que a pessoa te mandou.
+**VS Code**
+1. Entre em <https://code.visualstudio.com> e clique no botão de download.
+2. Abra o arquivo baixado e avance até o fim (**Avançar** ou **Next**).
+3. Abra o **Visual Studio Code**.
 
-1. **Pelo GitHub:** nesta página, clique no botão verde **Code** e depois em **Download ZIP**. **Recebeu o .zip por mensagem:** salve-o em Downloads e siga.
-2. Na pasta **Downloads**, clique com o botão direito no .zip e escolha **Extrair Tudo** (no Mac: dois cliques).
-3. Na pasta **Documentos**, crie uma pasta chamada `meus-projetos`.
-4. Arraste para dentro dela a pasta extraída, aquela em que você **vê o arquivo `PROMPT-MESTRE.md`**. (O Windows às vezes cria uma pasta dentro da outra: pegue a de dentro.)
-5. **Renomeie** essa pasta para `kit-cidade-amigos` (botão direito, Renomear).
+**Claude Code, dentro do VS Code**
+1. Aperte **Ctrl + Shift + X** (abre a busca de extensões).
+2. Escreva `Claude Code`, escolha a da **Anthropic** e clique em **Install** (**Instalar**).
+3. Clique no ícone laranja do Claude (ou em **Claude Code** na barra de baixo) e entre na sua conta.
 
-✅ **Deu certo se:** existe `Documentos\meus-projetos\kit-cidade-amigos\PROMPT-MESTRE.md`.
+**Git**
+1. Entre em <https://git-scm.com/downloads> e baixe o do seu computador.
+2. Abra o arquivo e avance até o fim, sem mudar nada.
+3. **Feche o VS Code e abra de novo.**
 
-## Parte 4 · Abrir o Claude na sua pasta (2 min)
-1. No app Claude, clique em **Code**.
-2. Embaixo da caixa de mensagem, no primeiro botão, escolha **Local**.
-3. No botão da pasta, ao lado, clique em **Open folder…** e escolha `meus-projetos`.
-4. No botão do modo de permissão, escolha **Manual**. Assim o Claude **pede sua autorização** antes de mudar arquivos ou rodar comandos.
+Os outros programas o Claude ensina na hora certa. Se quiser adiantar: <https://www.python.org/downloads/> (no Windows, marque **Add python.exe to PATH**), <https://www.docker.com/products/docker-desktop/> e <https://obsidian.md>.
 
-✅ **Deu certo se:** o nome `meus-projetos` aparece embaixo da caixa de mensagem.
+✅ **Deu certo se:** você escreve `oi` ao Claude no VS Code e ele responde.
 
-## Parte 5 · Dar o primeiro recado ao Claude
-1. Abra o arquivo [PROMPT-MESTRE.md](PROMPT-MESTRE.md) (no seu computador: botão direito, **Abrir com**, **Bloco de Notas**).
-2. Copie **só o primeiro texto entre as linhas com três crases** (```` ``` ````). No GitHub ele aparece como um quadro cinza.
-3. Cole na caixa de mensagem do Claude e aperte **Enter**.
-4. Responda às perguntas dele, uma de cada vez.
+## Se preferir preparar tudo antes
 
-Quando ele pedir autorização, **leia antes de aceitar**. Se não entender, pergunte: "o que isso faz, em palavras simples?". Se for apagar, baixar ou enviar algo que você não esperava, **recuse**.
+### 1. Abrir uma pasta vazia
+Crie em **Documentos** uma pasta chamada `meus-projetos`. No VS Code: **Arquivo** > **Abrir Pasta...** (em inglês, *File* > *Open Folder*) e escolha essa pasta.
 
-## Parte 6 · Trocar de pasta (importante, não pule)
-Depois do **passo 02**, o Claude terá criado a pasta `meus-projetos\minha-cidade`. Os agentes só funcionam se o Claude estiver aberto **nela**:
-1. Comece uma **nova sessão** no Code.
-2. Repita a Parte 4, mas escolhendo a pasta `minha-cidade`.
-3. Cole este recado:
+✅ **Deu certo se:** o nome `meus-projetos` aparece no VS Code.
+
+### 2. Deixar o Claude pedir autorização
+Embaixo da caixa de mensagem aparece o nome do **modo**. Clique nele e escolha **Manual**.
+
+### 3. Colar este recado
+Copie tudo que está no quadro, cole na conversa com o Claude e aperte **Enter**:
 
 ```
-Continue o kit a partir do passo 03. O kit está na pasta ../kit-cidade-amigos (leia LEIA-ME.md, PROMPT-MESTRE.md e passos/). Siga as mesmas regras do prompt mestre.
+Sou iniciante. Quero usar o kit do repositório https://github.com/flores-felipe/kit-inicial-para-projetos
+Baixe uma cópia dele para uma pasta chamada kit-cidade-amigos aqui dentro (se faltar o git ou o login do GitHub, me ensine primeiro, devagar). Depois leia o arquivo CLAUDE.md do kit e siga o que ele diz: me ensine em português, um passo de cada vez, e adapte tudo ao meu projeto.
 ```
 
-✅ **Deu certo se:** o Claude responde dizendo que está no passo 03.
+**Se precisou instalar o Git no meio do caminho:** feche o VS Code, abra de novo na pasta `meus-projetos` e cole o recado outra vez.
 
-## Parte 7 · Ver a sua cidade
-No passo 05 o Claude liga a cidade. Abra o navegador em <http://localhost:8080>.
+Pronto. Daqui em diante **o Claude conduz**. Quando ele pedir autorização, leia antes de aceitar. Se não entender, pergunte.
 
-✅ **Deu certo se:** aparece uma pirâmide num lago e um prédio para o seu projeto.
+> Este repositório é **privado**: você precisa ter aceitado o convite do GitHub (chega por e-mail). Na hora de baixar, pode abrir uma janela para você entrar na sua conta do GitHub. Se aparecer **Repository not found**, confira se aceitou o convite e se entrou com a conta convidada.
 
----
-
-## Se algo der errado
-| O que aparece | O que fazer |
-|---|---|
-| "docker: command not found" ou erro com "pipe" | abra o Docker Desktop, espere "Engine running", tente de novo |
-| Docker pede "WSL" ou "virtualização" | copie a mensagem e peça ajuda ao Claude. A cidade pode ficar para depois: os outros passos funcionam sem ela |
-| "python não é reconhecido" | reinstale o Python marcando **Add python.exe to PATH** |
-| A porta 8080 está ocupada | diga ao Claude: "use outra porta" |
-| Acabou o limite do plano | espere reiniciar (o app mostra quando) e continue |
-| Qualquer outra coisa | copie o erro inteiro e cole no Claude: "me explique e resolva" |
-
-**Nunca** cole senhas, chaves ou documentos pessoais na conversa.
+## Como usar no dia a dia
+1. Abra o VS Code na pasta `minha-cidade` (**Arquivo** > **Abrir Pasta...**) e abra o Claude.
+2. Peça em português, uma coisa por vez. Por exemplo:
+   - "Quero começar um projeto novo: ..."
+   - "O que falta no meu projeto?"
+   - "Ligue a minha cidade."
+   - "Revise o que fizemos antes de salvar."
+3. Para ver a cidade: Docker Desktop aberto e, no navegador, `localhost:8080`.
+4. Antes de autorizar qualquer coisa, leia. Se não entender, pergunte "o que isso faz?".
 
 ## Para saber mais
-[LEIA-ME.md](LEIA-ME.md) (o que tem no kit) · [passos/](passos/) (as 11 etapas) · [COMO-CHEGAMOS-NESSE-MODELO.md](COMO-CHEGAMOS-NESSE-MODELO.md)
+[HONESTIDADE.md](HONESTIDADE.md) (o que esperar) · [LEIA-ME.md](LEIA-ME.md) (o que tem no kit) · [guia detalhado](GUIA-DETALHADO.md)

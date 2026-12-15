@@ -26,7 +26,7 @@ Este kit tem só **a forma de trabalhar**: nada de projeto, dado ou conta de nin
 No Mac/Linux troque `python` por `python3` nos comandos. Rode tudo de dentro da pasta `minha-cidade`.
 
 ## Começo rápido
-**Iniciante:** siga o [README.md](README.md), passo a passo com onde clicar.
+**Iniciante:** siga o [README.md](README.md): são três passos seus e o Claude conduz o resto.
 
 ## Licença e marcas
 Use e adapte à vontade para estudo e uso pessoal (licença MIT do kit: veja `LICENSE`). Nomes como Claude, Claude Code, Obsidian, Docker, GitHub e Three.js pertencem aos seus donos; este kit não é afiliado a eles.
