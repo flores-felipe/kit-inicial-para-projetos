@@ -16,6 +16,8 @@ Cada um existe em dois lugares: `.claude/agents/<nome>.md` (o Claude Code os cha
 ## Como chamar um agente
 No Claude Code, escreva em português o que quer e o nome do agente, por exemplo: "Use o subagente revisor-de-codigo para revisar ferramentas/verificar.py". O Claude abre o agente numa conversa separada e devolve o relatório dele **na sua conversa**. Para ver a lista: digite `/agents`. O resultado de cada um também deve virar uma linha no sinal do dia (o Claude roda `sinais.py`; confira abrindo a nota em `cofre/00-Inbox/Sinais/`).
 
+**Confira que ele foi mesmo chamado.** Um agente com erro no cabeçalho é ignorado sem aviso, e o Claude faz o trabalho sozinho. Abra uma conversa nova na pasta do projeto, faça o pedido acima e veja se aparece na tela a chamada do subagente com o nome dele. Se não aparecer, confira se a pasta aberta é a do projeto e rode `python ferramentas/verificar.py`, que aponta os erros mais comuns de cabeçalho.
+
 ## Exercício
 1. Peça ao Claude: "chame o Revisor de Código para revisar `ferramentas/verificar.py`".
 2. Peça: "chame o Guardião de segurança e rode a varredura de segredos".

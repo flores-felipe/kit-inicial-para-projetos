@@ -1,4 +1,4 @@
-"""Guardião do cofre: confere cabeçalho, links e status das notas.
+"""Guardião do cofre: confere cabeçalho, links e status das notas, e o cabeçalho dos agentes.
 Uso (de dentro da pasta do projeto):  python ferramentas/verificar.py
 Diz "Tudo integrado" quando está tudo certo (código de saída 0)."""
 import re
@@ -8,6 +8,32 @@ from comum import COFRE, ler_frontmatter, notas
 STATUS_AGENTE = {"matriculado", "estudando", "aprovado", "formado", "reprovado"}
 STATUS_GERAL = {"ideia", "proposta", "ativo", "pausado", "concluido", "arquivado"}
 TIPOS = {"projeto", "agente", "conhecimento", "decisao", "hub", "guia", "sinal", "prova", "parecer", "jornal", "modelo"}
+
+
+def problema_no_cabecalho(texto):
+    """Diz por que o Claude Code pularia o arquivo de agente (None = está bom). Ele pula sem avisar."""
+    m = re.match(r"\A---[ \t]*\n(.*?)\n---[ \t]*(?:\n|\Z)", texto, re.S)
+    if not m:
+        return "não tem o cabeçalho entre ---"
+    campos = {}
+    for linha in m.group(1).split("\n"):
+        c = re.match(r"([A-Za-z_-]+):(?:[ \t]+(.*))?$", linha)
+        if not c:
+            continue
+        chave, valor = c.group(1), (c.group(2) or "").strip()
+        campos[chave] = valor
+        if valor[:1] == '"':
+            if not re.fullmatch(r'"(?:[^"\\]|\\.)*"', valor):
+                return f"o campo {chave} abre aspas e não fecha direito"
+        elif valor[:1] == "'":
+            if not re.fullmatch(r"'(?:[^']|'')*'", valor):
+                return f"o campo {chave} abre aspas e não fecha direito"
+        elif valor[:1] not in ("[", "|", ">") and (
+            ": " in valor or " #" in valor or valor.endswith(":") or valor[:1] in ("{", "&", "*", "!", "%", "@", "`")
+        ):
+            return f"o campo {chave} precisa de aspas"
+    faltando = [c for c in ("name", "description") if campos.get(c, "") in ("", '""', "''", "null", "~")]
+    return f"está sem {' e '.join(faltando)}" if faltando else None
 
 
 def main():
@@ -38,12 +64,19 @@ def main():
         for alvo in re.findall(r"\[\[([^\]|#]+)", re.sub(r"```.*?```|`[^`\n]*`", "", corpo, flags=re.S)):
             if alvo.strip().split("/")[-1].lower() not in nomes:
                 problemas.append(f"{rel}: link quebrado [[{alvo.strip()}]]")
+    agentes = sorted((COFRE.parent / ".claude" / "agents").rglob("*.md"))
+    if not agentes:
+        problemas.append("nenhum agente em .claude/agents (copie essa pasta do molde)")
+    for arq in agentes:
+        motivo = problema_no_cabecalho(arq.read_text(encoding="utf-8-sig", errors="replace"))
+        if motivo:
+            problemas.append(f"agente {arq.name} não vai carregar: {motivo}")
     if problemas:
         print(f"{len(problemas)} problema(s):")
         for x in problemas:
             print(" -", x)
         return 1
-    print(f"Tudo integrado ({len(todas)} notas conferidas).")
+    print(f"Tudo integrado ({len(todas)} notas e {len(agentes)} agentes conferidos).")
     return 0
 
 
