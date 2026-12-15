@@ -1,0 +1,29 @@
+# Segredos: NUNCA vão para o git
+.env
+.env.*
+!.env.example
+*.pem
+*.pfx
+*.p12
+*.key
+id_rsa*
+.npmrc
+.DS_Store
+Thumbs.db
+credentials.json
+token.json
+# Dependências e lixo
+node_modules/
+__pycache__/
+*.pyc
+# Dados gerados pelas rotinas (podem conter números seus)
+dados-operacao/*
+!dados-operacao/.gitkeep
+# Gabaritos das provas: o agente avaliado não pode ler; fora do git por segurança
+cofre/50-Provas/_gabaritos/*
+!cofre/50-Provas/_gabaritos/.gitkeep
+# Configuração local do Obsidian e do Claude
+cofre/.obsidian/
+.claude/settings.local.json
+# Dados privados (coleções, planilhas, documentos pessoais)
+dados-privados/

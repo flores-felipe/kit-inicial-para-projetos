@@ -1,0 +1,10 @@
+{
+  "name": "cidade-molde",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Cidade 3D que le o cofre (somente leitura)",
+  "dependencies": {
+    "three": "0.170.0"
+  }
+}

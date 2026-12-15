@@ -1,0 +1,16 @@
+# Sobe a cidade: docker compose up -d   e abra http://localhost:8080
+name: minha-cidade
+services:
+  cidade:
+    build: ./cidade
+    restart: unless-stopped
+    environment:
+      COFRE_DIR: /cofre
+      PORT: "8080"
+      HOST: 0.0.0.0
+    volumes:
+      # O cofre entra só para leitura: a cidade nunca altera notas
+      - ./cofre:/cofre:ro
+    ports:
+      # 127.0.0.1 = só o seu computador acessa
+      - "127.0.0.1:${CIDADE_PORTA:-8080}:8080"
