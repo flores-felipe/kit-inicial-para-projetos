@@ -29,9 +29,17 @@ def main():
     ap.add_argument("--operario", action="store_true", help="usa [Operário: ...] em vez de [Agente: ...]")
     a = ap.parse_args()
     import re
-    a.projeto = re.sub(r"[\\/:*?\"<>|]|\.\.", "", a.projeto).strip()  # só nome de nota, nunca caminho
-    if not a.projeto:
-        print("Nome de projeto inválido.")
+
+    def uma_linha(t):  # sem quebra de linha: ninguém cria alerta falso
+        return " ".join(t.split())
+
+    a.agente, a.texto = uma_linha(a.agente), uma_linha(a.texto)
+    a.projeto = re.sub(r'[\\/:*?"<>|\[\]#^]|\.\.', "", uma_linha(a.projeto)).strip(" .")[:80]  # só nome de nota
+    if not a.projeto or not a.agente or not a.texto:
+        print("Preciso de agente, texto e nome de projeto.")
+        return 1
+    if not list((COFRE / "10-Projetos").glob(f"{a.projeto}.md")) and not (COFRE / f"{a.projeto}.md").exists():
+        print(f"Não existe nota '{a.projeto}' em cofre/10-Projetos. Use o nome exato do projeto (ou SI Brain).")
         return 1
     dia = datetime.date.today().isoformat()
     pasta = COFRE / "00-Inbox" / "Sinais"

@@ -22,11 +22,19 @@ function frontmatter(texto) {
   return campos;
 }
 
+// Só arquivos .md (uma pasta chamada "x.md" não derruba o servidor)
+function arquivos(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isFile() && e.name.endsWith(".md")).map((e) => e.name).sort();
+}
+function ler(arquivo) {
+  try { return fs.readFileSync(arquivo, "utf-8").replace(/^\uFEFF/, ""); } catch { return ""; }
+}
+
 function lerPasta(sub) {
   const dir = path.join(COFRE, sub);
   if (!fs.existsSync(dir)) return [];
-  return fs.readdirSync(dir).filter((f) => f.endsWith(".md")).sort().map((f) => {
-    const c = frontmatter(fs.readFileSync(path.join(dir, f), "utf-8"));
+  return arquivos(dir).map((f) => {
+    const c = frontmatter(ler(path.join(dir, f)));
     return { nome: c.nome_na_cidade || f.replace(/\.md$/, ""), ...c };
   });
 }
@@ -37,9 +45,9 @@ function estado() {
   const hoje = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; // data LOCAL, igual ao sinais.py
   let alertas = { VERDE: 0, AMARELO: 0, VERMELHO: 0 };
   if (fs.existsSync(sinaisDir)) {
-    for (const f of fs.readdirSync(sinaisDir).filter((x) => x.startsWith(hoje))) {
-      const t = fs.readFileSync(path.join(sinaisDir, f), "utf-8");
-      for (const cor of Object.keys(alertas)) alertas[cor] += (t.match(new RegExp(`\\*\\*${cor}\\*\\*`, "g")) || []).length;
+    for (const f of arquivos(sinaisDir).filter((x) => x.startsWith(hoje))) {
+      const t = ler(path.join(sinaisDir, f));
+      for (const cor of Object.keys(alertas)) alertas[cor] += (t.match(new RegExp(`^- \\*\\*${cor}\\*\\*`, "gm")) || []).length;
     }
   }
   return {
@@ -70,10 +78,13 @@ http.createServer((req, res) => {
   try {
     url = new URL(req.url, "http://localhost");
     caminho = decodeURIComponent(url.pathname);
+    if (caminho.includes("\0")) return pedido400(res); // byte nulo derrubaria o readFile
   } catch { return pedido400(res); } // URL malformada não derruba o servidor
   if (url.pathname === "/api/estado") {
+    let corpo;
+    try { corpo = JSON.stringify(estado()); } catch (e) { console.error(e); res.writeHead(500); res.end("Erro ao ler o cofre"); return; }
     res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
-    res.end(JSON.stringify(estado()));
+    res.end(corpo);
     return;
   }
   if (url.pathname.startsWith("/vendor/three/")) {

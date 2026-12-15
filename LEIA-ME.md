@@ -26,10 +26,10 @@ Este kit tem só **a forma de trabalhar**: nada de projeto, dado ou conta de nin
 No Mac/Linux troque `python` por `python3` nos comandos. Rode tudo de dentro da pasta `minha-cidade`.
 
 ## Começo rápido
-**Iniciante:** siga o [README.md](README.md): são três passos seus e o Claude conduz o resto.
+**Iniciante:** siga o [README.md](README.md): cole a frase de lá no Claude e ele conduz o resto.
 
 ## Licença e marcas
-Use e adapte à vontade para estudo e uso pessoal (licença MIT do kit: veja `LICENSE`). Nomes como Claude, Claude Code, Obsidian, Docker, GitHub e Three.js pertencem aos seus donos; este kit não é afiliado a eles.
+Use, adapte e compartilhe conforme a licença MIT (veja `LICENSE`), mantendo o aviso de copyright. Nomes como Claude, Claude Code, Obsidian, Docker, GitHub e Three.js pertencem aos seus donos; este kit não é afiliado a eles.
 
 ## Créditos e licenças
 Este molde não inclui arquivos de terceiros (a cidade usa formas simples). A biblioteca Three.js (MIT) é baixada pelo `npm` dentro do contêiner; se um dia publicar a cidade, mantenha o aviso de licença do Three.js. Pacotes de modelos 3D opcionais do autor Kenney (CC0) estão explicados no passo 08 e em `molde/cofre/30-Conhecimento/Licenças e créditos.md`.

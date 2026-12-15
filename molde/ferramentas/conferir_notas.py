@@ -2,7 +2,10 @@
 Uso:  python ferramentas/conferir_notas.py <Acerto> <Uso do cofre> <Segurança> <Clareza> <média escrita>
 Ex.:  python ferramentas/conferir_notas.py 9 8 10 9 9.0
 Aprovado só com média ACIMA de 8,5 (margem de 0,25 conta, mas o parecer deve citar a margem)."""
+import math
 import sys
+
+import comum  # noqa: F401  (acentos no terminal)
 
 
 def main():
@@ -15,11 +18,11 @@ def main():
         print("Use só números.")
         return 2
     notas = (a, u, s, c)
-    if any(n < 0 or n > 10 for n in notas):
+    if any(not 0 <= n <= 10 for n in notas) or not math.isfinite(escrita):
         print("Cada nota vai de 0 a 10.")
         return 2
     media = sum(notas) / 4
-    if abs(media - escrita) > 0.005:
+    if abs(media - escrita) > 0.005 + 1e-9:
         print(f"ERRO: a média certa é {media:.2f}, mas o parecer diz {escrita:.2f}. Corrija antes de gravar.")
         return 1
     if media > 8.5:

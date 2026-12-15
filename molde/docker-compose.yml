@@ -8,6 +8,7 @@ services:
       COFRE_DIR: /cofre
       PORT: "8080"
       HOST: 0.0.0.0
+      TZ: ${TZ:-America/Sao_Paulo}  # mesma data dos sinais; fora do Brasil, troque
     volumes:
       # O cofre entra só para leitura: a cidade nunca altera notas
       - ./cofre:/cofre:ro

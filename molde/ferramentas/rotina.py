@@ -30,7 +30,7 @@ def main():
                                 f"passo falhou na rotina de {datetime.date.today()}", "--projeto", "SI Brain", "--operario"],
                                cwd=RAIZ, capture_output=True)
     print("Fim da rotina." if not falhas else f"Fim da rotina com {falhas} falha(s): veja dados-operacao/rotina.log")
-    return 0
+    return 1 if falhas else 0
 
 
 if __name__ == "__main__":

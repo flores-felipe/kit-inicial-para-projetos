@@ -3,7 +3,7 @@
 
 | Ferramenta | Para quê | Obrigatória? |
 |---|---|---|
-| **Claude Code** (app de desktop ou terminal) com plano pago | quem trabalha por você | sim |
+| **Claude Code** (no VS Code, como no README; o app de computador também serve) com plano pago | quem trabalha por você | sim |
 | **Git** | guardar versões do trabalho | sim |
 | **Python 3.10+** | as ferramentas de conferência | sim |
 | **Obsidian** (grátis) | ler e navegar nas notas, ver o grafo | recomendado |

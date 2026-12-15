@@ -2,7 +2,7 @@
 **Objetivo:** um projeto seu virar um prédio.
 
 1. Diga ao Claude, em uma frase, qual é o seu projeto e para quem. (Pode ser pequeno: um app, um estudo, uma coleção.)
-2. O Claude cria `cofre/10-Projetos/<Nome>.md` a partir de `90-Templates/Projeto.md` (campos: `status`, `codigo`, `etapa`, `agente_ativo`) e cria a pasta de código com o nome do campo `codigo`.
+2. O Claude cria `cofre/10-Projetos/<Nome>.md` a partir de `90-Templates/Projeto.md` (campos: `status`, `codigo`, `etapa`, `agente_ativo`) e cria, **dentro de `minha-cidade`**, a pasta de código com o nome do campo `codigo`.
 3. Ele renomeia ou remove o "Projeto Exemplo" (**pergunte antes de apagar**). O cofre não depende mais dele (o SI Brain não aponta para o exemplo).
 4. `python ferramentas/verificar.py`.
 

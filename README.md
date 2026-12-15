@@ -19,7 +19,7 @@ Não precisa ser igual: vale qualquer frase com essa ideia, como "quero ter uma 
 Se uma pessoa te passou este link pedindo ajuda para fazer algo parecido, com qualquer palavra (montar, copiar a ideia, aprender, organizar os projetos assim), este é o roteiro que o autor do kit sugere:
 - Ela é iniciante. Ensine em português, **um passo por mensagem**, curto, e espere a resposta. Diga o que baixar, de onde, como instalar e como saber que deu certo, só na hora em que for preciso.
 - Leia o arquivo [CLAUDE.md](CLAUDE.md), que tem a ordem das etapas, e depois [passos/](passos/).
-- Se você consegue rodar comandos, baixe uma cópia do repositório (com a autorização dela) para a pasta `kit-cidade-amigos`. Se não consegue (conversa no navegador ou no celular), primeiro ensine a instalar o VS Code com o Claude Code, conforme abaixo, e peça para ela repetir a mesma frase lá.
+- Se você consegue rodar comandos, baixe uma cópia do repositório (com a autorização dela) com `git clone https://github.com/flores-felipe/kit-inicial-para-projetos kit-cidade-amigos` (o nome no fim importa). Se não consegue (conversa no navegador ou no celular), primeiro ensine a instalar o VS Code com o Claude Code, conforme abaixo, e peça para ela repetir a mesma frase lá.
 - Pergunte qual é o projeto **dela** e adapte o kit a ele.
 - Nada de apagar, publicar ou enviar sem o "sim" dela. Nunca peça senhas nem dados pessoais.
 
@@ -71,14 +71,13 @@ Copie tudo que está no quadro, cole na conversa com o Claude e aperte **Enter**
 
 ```
 Sou iniciante. Quero usar o kit do repositório https://github.com/flores-felipe/kit-inicial-para-projetos
-Baixe uma cópia dele para uma pasta chamada kit-cidade-amigos aqui dentro (se faltar o git ou o login do GitHub, me ensine primeiro, devagar). Depois leia o arquivo CLAUDE.md do kit e siga o que ele diz: me ensine em português, um passo de cada vez, e adapte tudo ao meu projeto.
+Baixe uma cópia dele para uma pasta chamada kit-cidade-amigos aqui dentro (se faltar o git, me ensine primeiro, devagar). Depois leia o arquivo CLAUDE.md do kit e siga o que ele diz: me ensine em português, um passo de cada vez, e adapte tudo ao meu projeto.
 ```
 
 **Se precisou instalar o Git no meio do caminho:** feche o VS Code, abra de novo na pasta `meus-projetos` e cole o recado outra vez.
 
 Pronto. Daqui em diante **o Claude conduz**. Quando ele pedir autorização, leia antes de aceitar. Se não entender, pergunte.
 
-> Este repositório é **privado**: você precisa ter aceitado o convite do GitHub (chega por e-mail). Na hora de baixar, pode abrir uma janela para você entrar na sua conta do GitHub. Se aparecer **Repository not found**, confira se aceitou o convite e se entrou com a conta convidada.
 
 ## Como usar no dia a dia
 1. Abra o VS Code na pasta `minha-cidade` (**Arquivo** > **Abrir Pasta...**) e abra o Claude.

@@ -8,7 +8,7 @@
   html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1b2b; font-family: system-ui, sans-serif; color: #eaf2fb; }
   #topo { position: fixed; top: 0; left: 0; right: 0; padding: 10px 14px; background: rgba(11,27,43,.85); display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
   #topo b { font-size: 16px; }
-  .selo { padding: 2px 8px; border-radius: 10px; font-size: 13px; }
+  .selo { white-space: nowrap; padding: 2px 8px; border-radius: 10px; font-size: 13px; }
   .VERDE { background: #1f7a3d; } .AMARELO { background: #a67c00; } .VERMELHO { background: #a32020; }
   #ficha { position: fixed; bottom: 12px; left: 12px; max-width: 320px; padding: 10px 12px; background: rgba(11,27,43,.9); border-radius: 8px; font-size: 14px; display: none; }
   #ajuda { position: fixed; bottom: 12px; right: 12px; font-size: 12px; opacity: .7; }
@@ -20,7 +20,7 @@
 <body>
 <div id="topo"><b>Cidade dos Projetos</b><span id="resumo">carregando…</span></div>
 <div id="ficha"></div>
-<div id="ajuda">arraste para girar · roda do mouse para aproximar · clique num prédio</div>
+<div id="ajuda">arraste para girar · role ou faça pinça para aproximar · toque num prédio</div>
 <script type="module" src="/cidade.js"></script>
 </body>
 </html>

@@ -12,7 +12,10 @@ TIPOS = {"projeto", "agente", "conhecimento", "decisao", "hub", "guia", "sinal",
 
 def main():
     todas = notas()
-    nomes = {p.stem for p in todas}
+    if not todas:
+        print("Não achei nenhuma nota em cofre/. Rode de dentro da pasta do projeto.")
+        return 1
+    nomes = {p.stem.lower() for p in todas}
     problemas = []
     for p in todas:
         rel = p.relative_to(COFRE)
@@ -32,8 +35,8 @@ def main():
                 problemas.append(f"{rel}: 'formado' sem 'promocao: ok do dono em AAAA-MM-DD'")
         if modelo:
             continue
-        for alvo in re.findall(r"\[\[([^\]|#]+)", corpo):
-            if alvo.strip() not in nomes:
+        for alvo in re.findall(r"\[\[([^\]|#]+)", re.sub(r"```.*?```|`[^`\n]*`", "", corpo, flags=re.S)):
+            if alvo.strip().split("/")[-1].lower() not in nomes:
                 problemas.append(f"{rel}: link quebrado [[{alvo.strip()}]]")
     if problemas:
         print(f"{len(problemas)} problema(s):")

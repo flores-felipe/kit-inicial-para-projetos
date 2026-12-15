@@ -11,6 +11,10 @@ cena.background = new THREE.Color(0x0b1b2b);
 cena.fog = new THREE.Fog(0x0b1b2b, 80, 220);
 const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 500);
 camera.position.set(40, 35, 55);
+if (camera.aspect < 1) { // celular em pé: afasta a câmera (e a neblina junto) para caber
+  const f = Math.min(1.8, 1 / camera.aspect);
+  camera.position.multiplyScalar(f); cena.fog.near *= f; cena.fog.far *= f;
+}
 const render = new THREE.WebGLRenderer({ antialias: true });
 render.setSize(innerWidth, innerHeight);
 render.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -58,7 +62,7 @@ function etiquetaHub() { const e = etiqueta("SI Brain"); e.position.set(0, 11, 0
 
 let assinatura = "";
 function montar(estado) {
-  const nova = JSON.stringify([estado.projetos.map((p) => [p.nome, p.status, p.etapa]), estado.agentes.map((a) => [a.nome, a.status])]);
+  const nova = JSON.stringify([estado.projetos.map((p) => [p.nome, p.status, p.etapa, p.agente_ativo]), estado.agentes.map((a) => [a.nome, a.status, a.especialidade])]);
   if (nova === assinatura) return;
   assinatura = nova;
   grupo.clear();
@@ -66,7 +70,8 @@ function montar(estado) {
   estado.projetos.forEach((p, i) => {
     const ang = (i / n) * Math.PI * 2;
     const x = Math.cos(ang) * 32, z = Math.sin(ang) * 32;
-    const alt = 6 + (parseInt(p.etapa, 10) || 1) * 2; // a altura cresce com a etapa ("Etapa 3/5" -> 3)
+    const etapa = Math.min(10, Math.max(1, Number(String(p.etapa || "").match(/\d+/)?.[0]) || 1));
+    const alt = 6 + etapa * 2; // a altura cresce com a etapa ("Etapa 3/5" -> 3)
     const pred = new THREE.Mesh(new THREE.BoxGeometry(8, alt, 8), new THREE.MeshStandardMaterial({ color: COR_STATUS[p.status] || 0xffffff }));
     pred.position.set(x, alt / 2, z);
     pred.userData = { titulo: p.nome, texto: `Status: ${p.status}. Etapa: ${p.etapa || "-"}. Agente ativo: ${p.agente_ativo || "nenhum"}.` };

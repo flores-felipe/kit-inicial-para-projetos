@@ -19,7 +19,7 @@ No Claude Code, escreva em português o que quer e o nome do agente, por exemplo
 ## Exercício
 1. Peça ao Claude: "chame o Revisor de Código para revisar `ferramentas/verificar.py`".
 2. Peça: "chame o Guardião de segurança e rode a varredura de segredos".
-3. Cole de propósito uma falsa chave num arquivo de teste (por exemplo `senha: abc12345`), rode `python ferramentas/varredura_segredos.py`, veja o VERMELHO e **apague o teste** (este exercício, que você está lendo e pediu ao Claude, conta como seu ok para apagar só esse arquivo de teste).
+3. Cole de propósito uma falsa chave num arquivo de teste (por exemplo `senha: abc12345`), rode `python ferramentas/varredura_segredos.py`, veja o VERMELHO e **apague o teste** (peça o ok da pessoa antes de apagar, mostrando o nome do arquivo).
 
 ## Como saber que deu certo
 - O Revisor devolve VERDE/AMARELO/VERMELHO com achados; o Guardião devolve a lista da varredura.

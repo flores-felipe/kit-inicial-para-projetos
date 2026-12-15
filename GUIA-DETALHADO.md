@@ -76,8 +76,7 @@ Depois de tudo:
 
 > **Plano B:** as Partes 3 a 5 são só para quando o recado do [README](README.md) não funcionar. Se o Claude já baixou o kit, pule para a Parte 6.
 
-1. **Se você recebeu um arquivo .zip por mensagem:** salve em **Downloads** e vá para o item 2.
-   **Se você foi convidado para o GitHub:** aceite o convite (chega por e-mail), entre no GitHub, abra a página do kit, clique no botão verde **Code** e depois em **Download ZIP**.
+1. Abra <https://github.com/flores-felipe/kit-inicial-para-projetos>, clique no botão verde **Code** e depois em **Download ZIP**. (Se alguém já te mandou o .zip, pule este item.)
 2. Na pasta **Downloads**, clique no .zip com o **botão direito** e escolha **Extrair Tudo**. Clique em **Extrair**.
 3. Abra a pasta **Documentos**. Clique com o botão direito num espaço vazio, **Novo**, **Pasta**. Dê o nome `meus-projetos`.
 4. Volte à pasta extraída. Entre nela até **ver o arquivo `PROMPT-MESTRE`**. Essa é a pasta certa.
@@ -117,7 +116,7 @@ Depois de tudo:
 
 Quando ele pedir autorização, **leia antes de aceitar**. Se não entender, pergunte: "o que isso faz, em palavras simples?". Se for apagar, baixar ou enviar algo que você não esperava, **recuse**.
 
-✅ **Deu certo se:** ele responde explicando o que vão construir e pergunta qual é o seu sistema.
+✅ **Deu certo se:** ele responde explicando o que vão construir e pergunta qual é o seu projeto.
 
 ---
 
@@ -128,10 +127,10 @@ Depois do **passo 02** que o Claude vai fazer com você, existirá a pasta `meus
 1. **Arquivo** > **Abrir Pasta...**
 2. Escolha `meus-projetos` > `minha-cidade`.
 3. Abra o Claude de novo (barra de baixo) e confira o modo **Manual**.
-4. Copie, cole e envie este recado:
+4. Copie o recado que o Claude preparou na conversa anterior (ele leva o nome e o objetivo do seu projeto). Se ele não preparou, copie este, complete o que está entre `< >` e envie:
 
 ```
-Continue o kit a partir do passo 03. O kit está na pasta ../kit-cidade-amigos (leia CLAUDE.md, LEIA-ME.md, PROMPT-MESTRE.md e passos/). Siga as mesmas regras do prompt mestre.
+Continue o kit a partir do passo 03. O kit está na pasta ../kit-cidade-amigos (leia CLAUDE.md, LEIA-ME.md, PROMPT-MESTRE.md e passos/). Siga as mesmas regras do prompt mestre. Meu projeto é <nome>, serve para <objetivo> e o primeiro resultado que quero ver é <resultado>.
 ```
 
 ✅ **Deu certo se:** o Claude responde dizendo que está no passo 03.
