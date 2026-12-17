@@ -1,3 +1,26 @@
 __pycache__/
 *.pyc
 .env
+
+# --- Segredos: bloco padrão (Guardião, 2026-12-17) ---
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*.keystore
+id_rsa*
+id_ed25519*
+.npmrc
+.pypirc
+*secret*
+*credentials*
+credentials.json
+token.json
+*token*.txt
+*token*.json
+*senha*.txt
+*password*.txt
+chaves*.txt
+.claude/settings.local.json
